@@ -13,7 +13,7 @@ public class SaludoService {
 
     public Map<String, String> generarMensajeJson() {
         Map<String, String> respuesta = new HashMap<>();
-        respuesta.put("mensaje", "Hola desde aquí");
+        respuesta.put("mensaje", "Hola desde el Backend de PRUEBAS");
         respuesta.put("estado", "OK");
         return respuesta;
     }
