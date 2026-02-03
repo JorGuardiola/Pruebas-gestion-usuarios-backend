@@ -1,9 +1,9 @@
 package com.ejemplo.practicas.gestion_usuarios.controller;
 
+import com.ejemplo.practicas.gestion_usuarios.model.Usuario;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import com.ejemplo.practicas.gestion_usuarios.service.SaludoService;
 
 import java.util.Map;
@@ -19,8 +19,16 @@ public class HolaEjemploController {
     public String saludar() {
         return saludoService.generarMensaje();
     }
+
     @GetMapping("/saludo-json")
     public Map<String, String> saludarJson() {
         return saludoService.generarMensajeJson();
+    }
+
+    @PostMapping("/crear-usuario")
+    public Usuario recibirUsuario(@RequestBody @NonNull Usuario usuario) {
+        // Simulamos que lo guardamos y lo devolvemos modificado
+        usuario.setNombre(usuario.getNombre().toUpperCase() + " (PROCESADO EN JAVA)");
+        return usuario;
     }
 }
